@@ -10,14 +10,18 @@ app.use(express.json());
 
 // თუ რეალური როუტები გაქვს, აქ ჩასვი (მაგ. app.use("/api", routes))
 
-const PORT = process.env.PORT || 5000;
+app.get("/", (req, res) => {
+  res.status(200).json({ ok: true, service: "apios-backend" });
+});
 
 app.get("/health", (req, res) => {
   const dbConnected = mongoose.connection.readyState === 1;
   res.status(200).json({ ok: true, dbConnected });
 });
 
-app.listen(PORT, "93.177.140.235", () => {
+const PORT = process.env.PORT || 10000;
+
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server listening on port ${PORT}`);
 });
 
