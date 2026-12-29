@@ -17,7 +17,7 @@ app.get("/health", (req, res) => {
   res.status(200).json({ ok: true, dbConnected });
 });
 
-app.listen(PORT, "0.0.0.0", () => {
+app.listen(PORT, "93.177.140.235", () => {
   console.log(`Server listening on port ${PORT}`);
 });
 
